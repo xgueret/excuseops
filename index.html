@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ship It! 🚀 - Générateur d'Excuses DevOps</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-pink: #ff2d95;
+            --neon-blue: #00f3ff;
+            --neon-purple: #b829dd;
+            --neon-green: #39ff14;
+            --dark-bg: #0a0a0f;
+            --darker-bg: #050508;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background grid */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.6;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .particle:nth-child(2n) { background: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
+        .particle:nth-child(3n) { background: var(--neon-purple); box-shadow: 0 0 10px var(--neon-purple); }
+        .particle:nth-child(4n) { background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        /* Main title with glitch effect */
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 
+                0 0 10px var(--neon-pink),
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink),
+                0 0 80px var(--neon-pink);
+            animation: flicker 3s infinite alternate;
+            margin-bottom: 0.5rem;
+        }
+
+        .title .rocket {
+            display: inline-block;
+            animation: rocketShake 0.5s infinite;
+        }
+
+        @keyframes rocketShake {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-5px) rotate(5deg); }
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 
+                    0 0 10px var(--neon-pink),
+                    0 0 20px var(--neon-pink),
+                    0 0 40px var(--neon-pink),
+                    0 0 80px var(--neon-pink);
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* Excuse card */
+        .excuse-card {
+            background: linear-gradient(135deg, rgba(184, 41, 221, 0.1), rgba(0, 243, 255, 0.1));
+            border: 2px solid var(--neon-purple);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 0 30px rgba(184, 41, 221, 0.3),
+                inset 0 0 30px rgba(184, 41, 221, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .excuse-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 45, 149, 0.1),
+                transparent
+            );
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .excuse-card:hover {
+            transform: scale(1.02);
+            box-shadow: 
+                0 0 50px rgba(184, 41, 221, 0.5),
+                inset 0 0 50px rgba(184, 41, 221, 0.2);
+        }
+
+        .excuse-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .excuse-text {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #fff;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .excuse-category {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        /* Generate button */
+        .generate-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 3px solid var(--neon-green);
+            color: var(--neon-green);
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 0 20px rgba(57, 255, 20, 0.3),
+                inset 0 0 20px rgba(57, 255, 20, 0.1);
+        }
+
+        .generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .generate-btn:hover {
+            background: var(--neon-green);
+            color: var(--dark-bg);
+            box-shadow: 
+                0 0 40px rgba(57, 255, 20, 0.6),
+                0 0 80px rgba(57, 255, 20, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .generate-btn:hover::before {
+            left: 100%;
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            text-align: center;
+            color: #444;
+            font-size: 0.8rem;
+            z-index: 10;
+        }
+
+        footer a {
+            color: var(--neon-pink);
+            text-decoration: none;
+        }
+
+        .version {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            background: rgba(255, 45, 149, 0.2);
+            border-radius: 20px;
+            margin-left: 0.5rem;
+            font-size: 0.7rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .excuse-card {
+                padding: 2rem 1.5rem;
+            }
+            .stats-bar {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    
+    <div class="particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s; animation-duration: 12s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s; animation-duration: 15s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s; animation-duration: 18s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 1s; animation-duration: 14s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 3s; animation-duration: 16s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 5s; animation-duration: 13s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 2.5s; animation-duration: 17s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 0.5s; animation-duration: 11s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 4.5s; animation-duration: 19s;"></div>
+    </div>
+
+    <div class="container">
+        <h1 class="title">SHIP IT<span class="rocket">🚀</span></h1>
+        <p class="subtitle">Générateur d'excuses DevOps</p>
+
+        <div class="excuse-card" id="excuseCard">
+            <div class="excuse-emoji" id="excuseEmoji">🔥</div>
+            <p class="excuse-text" id="excuseText">
+                "Ça marchait sur ma machine... et techniquement, le cloud c'est juste la machine de quelqu'un d'autre."
+            </p>
+            <span class="excuse-category" id="excuseCategory">Classique</span>
+        </div>
+
+        <button class="generate-btn" id="generateBtn" onclick="generateExcuse()">
+            ⚡ Nouvelle Excuse
+        </button>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value" id="totalExcuses">42</div>
+                <div class="stat-label">Excuses disponibles</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="generatedCount">0</div>
+                <div class="stat-label">Générées aujourd'hui</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="credibilityScore">87%</div>
+                <div class="stat-label">Taux de crédibilité</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Fait avec 💜 et beaucoup de <code>console.log()</code>
+        <span class="version">v1.0.0</span>
+        <br>
+        <a href="https://github.com" target="_blank">GitHub</a> • Projet fil rouge GitHub Actions
+    </footer>
+
+    <script>
+        const excuses = [
+            { text: "Ça marchait sur ma machine... et techniquement, le cloud c'est juste la machine de quelqu'un d'autre.", emoji: "🔥", category: "Classique" },
+            { text: "C'est pas un bug, c'est une feature non documentée qui teste la résilience des utilisateurs.", emoji: "🐛", category: "Philosophique" },
+            { text: "Le pipeline a réussi en local. Le problème vient clairement de l'alignement des planètes.", emoji: "🪐", category: "Cosmique" },
+            { text: "J'ai pas cassé la prod, j'ai juste implémenté un test de chaos engineering non planifié.", emoji: "🎲", category: "SRE" },
+            { text: "Le cache, c'est comme mon ex : ça revient toujours quand on s'y attend le moins.", emoji: "👻", category: "Relationnel" },
+            { text: "C'est la faute à Kubernetes. Je sais pas pourquoi, mais c'est toujours la faute à Kubernetes.", emoji: "☸️", category: "K8s" },
+            { text: "Le code review était pourtant passé... par quelqu'un qui était en PTO mentalement.", emoji: "🏖️", category: "Process" },
+            { text: "DNS. C'est toujours DNS. Même quand c'est pas DNS, c'est DNS.", emoji: "🌐", category: "Infra" },
+            { text: "J'aurais dû écrire des tests, mais j'avais un call très important avec mon café.", emoji: "☕", category: "Priorités" },
+            { text: "Le problème c'est pas mon code, c'est que l'univers ne respecte pas mes abstractions.", emoji: "🌌", category: "Philosophique" },
+            { text: "Techniquement, si personne monitore, est-ce vraiment down ?", emoji: "🤔", category: "Quantique" },
+            { text: "C'était dans le backlog depuis 2019, j'ai pensé que c'était plus d'actualité.", emoji: "📋", category: "Agile" },
+            { text: "Le merge conflict m'a regardé, j'ai regardé le merge conflict. J'ai choisi --force.", emoji: "💪", category: "Git" },
+            { text: "C'est pas une fuite mémoire, c'est un programme qui aime collectionner les données.", emoji: "🧠", category: "Optimiste" },
+            { text: "Terraform a dit 'No changes', et pourtant nous voilà.", emoji: "🏗️", category: "IaC" },
+            { text: "Le script fonctionnait parfaitement. Puis quelqu'un a eu l'idée de l'exécuter.", emoji: "💥", category: "Bash" },
+            { text: "Je ne suis pas en retard, je déploie en mode eventually consistent.", emoji: "⏰", category: "Distributed" },
+            { text: "L'incident a été résolu en ajoutant un sleep(5000). Ne me demandez pas pourquoi.", emoji: "😴", category: "Magie" },
+            { text: "Le problème c'est pas les microservices, c'est que tout le monde en fait sauf moi.", emoji: "🎭", category: "Architecture" },
+            { text: "Mon code est comme un bon vin : il ne vieillit pas bien et personne veut y toucher.", emoji: "🍷", category: "Legacy" },
+            { text: "C'est pas moi qui ai push en prod un vendredi, c'est le pipeline automatique. Nuance.", emoji: "🤖", category: "CI/CD" },
+            { text: "YAML : 'Yet Another Markup Language' ou 'You Always Mess Lines' ?", emoji: "📝", category: "Config" },
+            { text: "Le pod restart tout seul. Il a juste besoin de temps pour lui.", emoji: "🧘", category: "K8s" },
+            { text: "J'ai mis 'TODO: fix later' il y a 3 ans. C'est maintenant 'later'.", emoji: "📅", category: "Dette Tech" },
+            { text: "La doc ? Elle est dans ma tête. Et un peu sur des post-its. Quelque part.", emoji: "🧠", category: "Doc" },
+            { text: "Helm chart : 15 minutes pour l'écrire, 4 heures pour debug les indentations.", emoji: "📊", category: "Helm" },
+            { text: "Je ne debug pas, j'explore le code de manière non-déterministe.", emoji: "🔍", category: "Méthodo" },
+            { text: "Le test passait en CI. Le CI mentait.", emoji: "🤥", category: "Tests" },
+            { text: "Error 500 : le serveur a décidé que c'était pas son problème non plus.", emoji: "🖥️", category: "Backend" },
+            { text: "C'est sécurisé : personne comprend comment ça marche, même pas moi.", emoji: "🔐", category: "Sécurité" },
+            { text: "Ansible a terminé avec succès. Rien ne fonctionne, mais avec succès.", emoji: "✅", category: "Ansible" },
+            { text: "Le logs disent 'Success'. L'application dit '404'. La vie continue.", emoji: "🎭", category: "Logs" },
+            { text: "J'ai rollback. Trois fois. On est revenus à une version qui marchait... en 2021.", emoji: "⏪", category: "Rollback" },
+            { text: "C'est de l'Infrastructure as Code. Oui, le code est moche, mais c'est du code.", emoji: "🏚️", category: "IaC" },
+            { text: "Le secret était dans le repo. Mais il était encodé en base64, donc sécurisé.", emoji: "🤫", category: "Secrets" },
+            { text: "GitOps : où chaque commit est une opportunité de casser la prod.", emoji: "🎰", category: "GitOps" },
+            { text: "Le cluster est healthy. L'application non. Les métriques disent que tout va bien.", emoji: "📈", category: "Observabilité" },
+            { text: "Ce n'est pas un outage, c'est une démo en temps réel de notre plan de disaster recovery.", emoji: "🎬", category: "DR" },
+            { text: "J'ai juste changé une variable d'environnement. Qui savait que c'était LA variable ?", emoji: "🎯", category: "Config" },
+            { text: "Le timeout est à 30 secondes. L'utilisateur peut bien attendre 30 secondes, non ?", emoji: "⏳", category: "Perf" },
+            { text: "Prometheus alerte. Grafana brûle. Slack explose. C'est mardi.", emoji: "🔔", category: "Alerting" },
+            { text: "J'ai pas fait de backup. Mais j'ai un très bon karma, donc ça devrait aller.", emoji: "🙏", category: "Backup" },
+        ];
+
+        let generatedCount = 0;
+
+        function generateExcuse() {
+            const btn = document.getElementById('generateBtn');
+            btn.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                btn.style.transform = '';
+                
+                const excuse = excuses[Math.floor(Math.random() * excuses.length)];
+                
+                document.getElementById('excuseEmoji').textContent = excuse.emoji;
+                document.getElementById('excuseText').textContent = `"${excuse.text}"`;
+                document.getElementById('excuseCategory').textContent = excuse.category;
+                
+                generatedCount++;
+                document.getElementById('generatedCount').textContent = generatedCount;
+                
+                // Update credibility score randomly
+                const credibility = Math.floor(Math.random() * 30) + 70;
+                document.getElementById('credibilityScore').textContent = credibility + '%';
+                
+                // Card animation
+                const card = document.getElementById('excuseCard');
+                card.style.transform = 'scale(1.05)';
+                setTimeout(() => card.style.transform = '', 200);
+                
+            }, 100);
+        }
+
+        // Update total excuses count
+        document.getElementById('totalExcuses').textContent = excuses.length;
+        
+        // Keyboard shortcut
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                generateExcuse();
+            }
+        });
+    </script>
+</body>
+</html>
