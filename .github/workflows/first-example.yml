@@ -1,0 +1,22 @@
+name: My First Workflow
+
+on: push
+
+jobs:
+    first_job:
+        runs-on: ubuntu-latest
+        steps:            
+        - name: Checkout Repository
+          uses: actions/checkout@v6
+
+        - name: Welcome Message
+          run: echo "Hello, welcome to my first GitHub Actions workflow!"
+
+        - name: List Files
+          run: ls -la
+
+        - name: Show Current Directory
+          run: pwd
+
+        - name: Readme Content
+          run: cat README.md
